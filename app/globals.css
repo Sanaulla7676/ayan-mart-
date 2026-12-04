@@ -1,0 +1,1047 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Ayan Mart Clean Brand Colors */
+  --ivory: #FAFAFA;
+  --warm-sand: #F5F5F5;
+  --sage: #E8E8E8;
+  --charcoal: #1A1A1A;
+  
+  --background: #FFFFFF;
+  --foreground: #1A1A1A;
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A1A;
+  --primary: #1A1A1A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F5F5F5;
+  --secondary-foreground: #1A1A1A;
+  --muted: #F5F5F5;
+  --muted-foreground: #737373;
+  --accent: #F5F5F5;
+  --accent-foreground: #1A1A1A;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #E5E5E5;
+  --input: #E5E5E5;
+  --ring: #1A1A1A;
+  --radius: 9999px;
+
+  /* Shadcn default colors not overridden by user's theme */
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0); /* This value from Shadcn default */
+  --sidebar-foreground: oklch(0.145 0 0); /* This value from Shadcn default */
+  --sidebar-primary: oklch(0.205 0 0); /* This value from Shadcn default */
+  --sidebar-primary-foreground: oklch(0.985 0 0); /* This value from Shadcn default */
+  --sidebar-accent: oklch(0.97 0 0); /* This value from Shadcn default */
+  --sidebar-accent-foreground: oklch(0.205 0 0); /* This value from Shadcn default */
+  --sidebar-border: oklch(0.922 0 0); /* This value from Shadcn default */
+  --sidebar-ring: oklch(0.708 0 0); /* This value from Shadcn default */
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-display: 'Playfair Display', Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ivory: var(--ivory);
+  --color-warm-sand: var(--warm-sand);
+  --color-sage: var(--sage);
+  --color-charcoal: var(--charcoal);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  ::selection {
+    background-color: var(--sage);
+    color: var(--charcoal);
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--warm-sand);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sage);
+}
+
+/* Text reveal animation */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-char {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes line-expand {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-reveal-up {
+  animation: reveal-up 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-line-expand {
+  animation: line-expand 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: left;
+}
+
+/* Trusted By image marquee */
+@keyframes trusted-by-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.trusted-by-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: trusted-by-marquee 42s linear infinite;
+}
+
+.trusted-by-marquee-track:hover {
+  animation-play-state: running;
+}
+
+.trusted-by-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4rem;
+  padding-right: 4rem;
+  box-sizing: border-box;
+}
+
+.trusted-by-marquee-card {
+  flex: 0 0 min(76vw, 340px);
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .trusted-by-marquee-card {
+    flex-basis: min(420px, calc((100vw - 12rem) / 3));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trusted-by-marquee-track {
+    animation: none;
+  }
+
+  .trusted-by-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+/* Instagram reel frames in the Trusted By marquee */
+.trusted-by-reel-frame {
+  aspect-ratio: 9 / 16;
+}
+
+.trusted-by-marquee-card {
+  flex-basis: min(76vw, 320px);
+}
+
+.trusted-by-image-card {
+  color: inherit;
+  text-decoration: none;
+  text-align: center;
+}
+
+.trusted-by-creator-handle {
+  padding-top: 14px;
+  color: #737373;
+  font-family: var(--font-body), Inter, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  transition: color 300ms ease;
+}
+
+.trusted-by-image-card:hover .trusted-by-creator-handle {
+  color: #1A1A1A;
+}
+
+@media (min-width: 1024px) {
+  .trusted-by-marquee-card {
+    flex-basis: min(25vw, 360px);
+  }
+}
+
+/* Trusted By: coordinated scroll reveal + centre-focused 3D marquee */
+.trusted-by-section-pop {
+  opacity: 0;
+  transform: translate3d(0, 42px, 0) scale(0.96);
+  filter: blur(7px);
+  transform-origin: center top;
+  transition:
+    opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1050ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 850ms ease;
+}
+
+.trusted-by-section-pop.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+.trusted-by-marquee-track {
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.trusted-by-marquee-card {
+  position: relative;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trusted-by-section-pop,
+  .trusted-by-section-pop.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  .trusted-by-marquee-card {
+    transform: none !important;
+    will-change: auto;
+  }
+}
+
+
+/* Ayan Mart shop promotion banner */
+.ayanmart-price-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 290px;
+  overflow: hidden;
+  padding: 44px 48px;
+  background: #1A1A1A;
+  border-radius: 18px;
+}
+
+.ayanmart-price-banner-art {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 52px;
+  display: flex;
+  width: 260px;
+  height: 260px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 68%);
+  color: #FFFFFF;
+  opacity: 0.9;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ayanmart-price-banner-art span:first-child {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(4.5rem, 8vw, 7rem);
+  line-height: 0.9;
+}
+
+.ayanmart-price-banner-art span:last-child {
+  margin-top: 12px;
+  font-family: var(--font-body), Inter, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+}
+
+@media (max-width: 720px) {
+  .ayanmart-price-banner {
+    min-height: 0;
+    padding: 32px 24px;
+  }
+
+  .ayanmart-price-banner > div:first-child {
+    max-width: 68%;
+  }
+
+  .ayanmart-price-banner-art {
+    position: relative;
+    top: auto;
+    right: auto;
+    flex: 0 0 112px;
+    width: 112px;
+    height: 112px;
+    margin-left: 8px;
+    transform: none;
+  }
+
+  .ayanmart-price-banner-art span:first-child {
+    font-size: 2.75rem;
+  }
+
+  .ayanmart-price-banner-art span:last-child {
+    margin-top: 7px;
+    font-size: 0.55rem;
+  }
+}
+
+
+/* Trusted By carousel: rounded frames and more breathing room */
+.trusted-by-reel-frame {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border: 1px solid #E5E5E5;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #F5F5F5;
+  box-shadow: 0 12px 32px rgba(26, 26, 26, 0.08);
+}
+
+.trusted-by-image-card {
+  overflow: visible;
+  padding: 18px 0 12px;
+}
+
+.trusted-by-creator-handle {
+  width: 100%;
+  min-height: 20px;
+  padding-top: 16px;
+  color: #555555;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Ayan Mart product catalogue */
+.ayanmart-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 360px);
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid #E5E5E5;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  transition: border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.ayanmart-search-wrap:focus-within {
+  border-color: #1A1A1A;
+  box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.06);
+}
+
+.ayanmart-filter-row {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ayanmart-filter-row::-webkit-scrollbar {
+  display: none;
+}
+
+.ayanmart-filter-chip {
+  flex: 0 0 auto;
+  padding: 9px 16px;
+  border: 1px solid #E5E5E5;
+  border-radius: 9999px;
+  color: #737373;
+  background: #FFFFFF;
+  font-family: var(--font-body), Inter, sans-serif;
+  font-size: 12px;
+  line-height: 1.3;
+  transition: color 220ms ease, border-color 220ms ease, background 220ms ease;
+}
+
+.ayanmart-filter-chip:hover,
+.ayanmart-filter-chip.is-active {
+  color: #FFFFFF;
+  border-color: #1A1A1A;
+  background: #1A1A1A;
+}
+
+.ayanmart-product-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #E8E8E8;
+  border-radius: 13px;
+  background: #FFFFFF;
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    transform 250ms ease;
+}
+
+.ayanmart-product-card:hover {
+  border-color: #D2D2D2;
+  box-shadow: 0 12px 32px rgba(26, 26, 26, 0.08);
+  transform: translateY(-3px);
+}
+
+.ayanmart-product-image {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #F7F7F7;
+}
+
+.ayanmart-product-image img {
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ayanmart-product-card:hover .ayanmart-product-image img {
+  transform: scale(1.045);
+}
+
+.ayanmart-product-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-top: 13px;
+  padding: 10px 12px;
+  border-radius: 9999px;
+  color: #FFFFFF;
+  background: #1A1A1A;
+  font-family: var(--font-body), Inter, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  transition: background 220ms ease;
+}
+
+.ayanmart-product-card:hover .ayanmart-product-cta {
+  background: #333333;
+}
+
+@media (max-width: 640px) {
+  .trusted-by-marquee-group {
+    gap: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
+  .trusted-by-reel-frame {
+    border-radius: 50%;
+  }
+
+  .trusted-by-creator-handle {
+    font-size: 12px;
+  }
+
+  .ayanmart-product-cta {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ayanmart-product-card,
+  .ayanmart-product-image img {
+    transition: none;
+  }
+
+  .ayanmart-product-card:hover {
+    transform: none;
+  }
+}
+
+
+/* Ayan Mart category rows and WhatsApp cart */
+.ayanmart-category-row {
+  display: grid;
+  grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+  gap: 26px;
+  align-items: stretch;
+}
+.ayanmart-category-intro {
+  min-width: 0;
+  padding: 0 18px 12px 0;
+  border-right: 1px solid #E8E8E8;
+}
+.ayanmart-category-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.18 / 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #F5F5F5;
+}
+.ayanmart-category-products {
+  display: flex;
+  gap: 14px;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 2px 2px 14px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #D4D4D4 transparent;
+}
+.ayanmart-category-products .ayanmart-product-card {
+  flex: 0 0 190px;
+  scroll-snap-align: start;
+}
+.ayanmart-cart-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  background: #1A1A1A;
+  color: #FFFFFF;
+  font: 500 13px var(--font-body), Inter, sans-serif;
+  white-space: nowrap;
+}
+.ayanmart-cart-trigger span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #1A1A1A;
+  font-size: 11px;
+}
+.ayanmart-product-cta {
+  cursor: pointer;
+  border: 0;
+  text-align: left;
+}
+.ayanmart-cart-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(3px);
+}
+.ayanmart-cart-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 460px);
+  height: 100%;
+  padding: 26px;
+  background: #FFFFFF;
+  box-shadow: -16px 0 48px rgba(0, 0, 0, 0.14);
+}
+.ayanmart-cart-items {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.ayanmart-qty-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #DDDDDD;
+  border-radius: 50%;
+  color: #1A1A1A;
+  font-size: 16px;
+}
+.ayanmart-checkout-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 9999px;
+  background: #1A1A1A;
+  color: #FFFFFF;
+  font: 500 13px var(--font-body), Inter, sans-serif;
+}
+@media (max-width: 760px) {
+  .ayanmart-category-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ayanmart-category-intro {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 14px;
+    align-items: center;
+    padding: 0 0 14px;
+    border-right: 0;
+    border-bottom: 1px solid #E8E8E8;
+  }
+  .ayanmart-category-photo {
+    grid-row: 1 / 4;
+    width: 104px;
+    aspect-ratio: 1;
+  }
+  .ayanmart-category-intro > p,
+  .ayanmart-category-intro > h4,
+  .ayanmart-category-intro > button {
+    margin-top: 0;
+  }
+  .ayanmart-category-intro > h4 {
+    font-size: 19px;
+  }
+  .ayanmart-category-products {
+    gap: 10px;
+    margin-right: -20px;
+    padding-right: 20px;
+  }
+  .ayanmart-category-products .ayanmart-product-card {
+    flex-basis: 158px;
+  }
+  .ayanmart-cart-panel {
+    padding: 22px 18px;
+  }
+}
+
+
+.ayanmart-see-all-wrap {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -8px;
+}
+.ayanmart-see-all-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 1px solid #DADADA;
+  border-radius: 9999px;
+  color: #1A1A1A;
+  background: #FFFFFF;
+  font: 500 12px var(--font-body), Inter, sans-serif;
+  transition: color 200ms ease, background 200ms ease, border-color 200ms ease;
+}
+.ayanmart-see-all-button:hover {
+  color: #FFFFFF;
+  background: #1A1A1A;
+  border-color: #1A1A1A;
+}
+@media (max-width: 760px) {
+  .ayanmart-see-all-wrap {
+    margin-top: -4px;
+  }
+}
+
+
+/* Ayan Mart budget selector */
+.ayanmart-budget-tile {
+  position: relative;
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: 24px;
+  border: 1px solid #E7E7E4;
+  border-radius: 14px;
+  background: #F8F8F6;
+  transition: transform 250ms ease, border-color 250ms ease, background 250ms ease;
+}
+.ayanmart-budget-tile:hover {
+  transform: translateY(-4px);
+  border-color: #1A1A1A;
+  background: #FFFFFF;
+}
+.ayanmart-budget-arrow {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #DDDDDA;
+  border-radius: 50%;
+  color: #333333;
+  transition: color 250ms ease, background 250ms ease, border-color 250ms ease;
+}
+.ayanmart-budget-tile:hover .ayanmart-budget-arrow {
+  color: #FFFFFF;
+  background: #1A1A1A;
+  border-color: #1A1A1A;
+}
+@media (max-width: 640px) {
+  .ayanmart-budget-tile {
+    min-height: 168px;
+    padding: 18px;
+  }
+  .ayanmart-budget-arrow {
+    right: 14px;
+    bottom: 14px;
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* Mobile-first presentation for Ayan Mart. Desktop styles remain untouched. */
+@media (max-width: 640px) {
+  main > section:not(:first-of-type) {
+    padding-top: 3.25rem !important;
+    padding-bottom: 3.25rem !important;
+  }
+
+  .ayanmart-hero-frame {
+    min-height: 620px;
+    max-height: 820px;
+  }
+
+  .ayanmart-hero-image {
+    object-position: 22% center;
+  }
+
+  .ayanmart-hero-shade {
+    background:
+      linear-gradient(180deg, rgba(0, 28, 32, 0.08) 0%, rgba(0, 35, 38, 0.12) 42%, rgba(0, 25, 30, 0.78) 100%),
+      linear-gradient(90deg, rgba(0, 28, 32, 0.15), transparent 82%);
+  }
+
+  .ayanmart-hero-content {
+    justify-content: flex-end;
+    padding: 112px 24px 52px;
+  }
+
+  .ayanmart-hero-copy {
+    max-width: 100%;
+  }
+
+  .ayanmart-hero-copy h1 {
+    max-width: 10ch;
+    font-size: clamp(2.55rem, 10vw, 3.6rem);
+    line-height: 0.98;
+  }
+
+  .ayanmart-hero-copy > p:last-of-type {
+    max-width: 310px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .ayanmart-hero-cta {
+    min-width: 190px;
+    min-height: 52px;
+    justify-content: space-between;
+  }
+
+  .ayanmart-department-grid {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    margin-right: -20px;
+    padding: 2px 20px 14px 0;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .ayanmart-department-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ayanmart-department-grid > button {
+    flex: 0 0 82px;
+    width: 82px;
+    scroll-snap-align: start;
+  }
+
+  .ayanmart-department-grid > button > span:first-child {
+    width: 70px !important;
+    height: 70px !important;
+  }
+
+  .ayanmart-department-grid > button > span:last-child {
+    max-width: 82px;
+    margin-top: 8px;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .ayanmart-category-row {
+    gap: 12px;
+  }
+
+  .ayanmart-category-intro {
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 12px;
+    padding-bottom: 12px;
+  }
+
+  .ayanmart-category-photo {
+    width: 88px;
+  }
+
+  .ayanmart-category-intro > h4 {
+    font-size: 17px;
+    line-height: 1.25;
+  }
+
+  .ayanmart-category-products {
+    gap: 10px;
+    margin-right: -20px;
+    padding-right: 20px;
+    padding-bottom: 12px;
+    scrollbar-width: none;
+  }
+
+  .ayanmart-category-products::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ayanmart-category-products .ayanmart-product-card {
+    flex-basis: min(43vw, 168px);
+  }
+
+  .ayanmart-product-image {
+    aspect-ratio: 1 / 0.92;
+  }
+
+  .ayanmart-product-card > div:last-child {
+    padding: 10px 10px 12px;
+  }
+
+  .ayanmart-product-card h5 {
+    min-height: 36px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .ayanmart-product-card .ayanmart-product-cta {
+    min-height: 38px;
+    margin-top: 10px;
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+
+  .ayanmart-see-all-button {
+    min-height: 40px;
+    padding: 9px 14px;
+    font-size: 11px;
+  }
+
+  .ayanmart-search-wrap {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .ayanmart-cart-trigger {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .ayanmart-budget-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .ayanmart-budget-tile {
+    min-height: 150px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ayanmart-hero-content {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .ayanmart-hero-copy h1 {
+    font-size: 2.45rem;
+  }
+
+  .ayanmart-category-products .ayanmart-product-card {
+    flex-basis: 156px;
+  }
+}
